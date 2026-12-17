@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewpoint" content="width=device-width, initial-scale=1.0
+      <meta name="description" content="The Reading Nook - Your personal book library
+      <title> The Reading Nook | My Library </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel=stylesheet">
+        <script src="script.js" defer></script>
+  </head>
+
+  <body><div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <div>
+                    <h1>The Reading Nook</h1>
+                    <p>Your little literary escape</p>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">LIBRARY</p>
+                <a href="#dashboard" class="nav-link active">⌂ <span>Dashboard</span></a>
+                <a href="#my-library" class="nav-link">▤ <span>My Books</span></a>
+                <a href="#currently-reading" class="nav-link">◷ <span>Currently Reading</span></a>
+                <a href="#want-to-read" class="nav-link">♡ <span>Want to Read</span></a>
+                <a href="#finished" class="nav-link">✓ <span>Finished Books</span></a>
+
+                <p class="nav-heading second-heading">YOUR READING</p>
+                <a href="#reading-goal" class="nav-link">☆ <span>Reading Goals</span></a>
+                <a href="#statistics" class="nav-link">▥ <span>Statistics</span></a>
+            </nav>
+
+            <div class="sidebar-quote">
+                <span>❝</span>
+                <p>A room without books is like a body without a soul.</p>
+                <small>— Marcus Tullius Cicero</small>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>✦</span> Made for the love of reading
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
+                    <h2>Welcome back, Reader.</h2>
+                    <p class="welcome-text">Every book is another adventure waiting to unfold.</p>
+                </div>
+
+                <button class="primary-button" id="addBookButton">
+                    + Add a Book
+                </button>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid" id="statistics">
+
+                <article class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <p>Total Books</p>
+                    <h3>24</h3>
+                    <span>Books in your collection</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <p>Currently Reading</p>
+                    <h3>3</h3>
+                    <span>Stories in progress</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <p>Books Finished</p>
+                    <h3>12</h3>
+                    <span>Adventures completed</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">☆</div>
+                    <p>Reading Goal</p>
+                    <h3>12 / 20</h3>
+                    <span>Books completed this year</span>
+                </article>
+
+            </section>
+
+            <!-- Currently Reading -->
+            <section class="content-section" id="currently-reading">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+                        <h2>Currently Reading</h2>
+                    </div>
+                    <a href="#my-library" class="text-link">View all books →</a>
+                </div>
+
+                <div class="reading-card">
+
+                    <div class="featured-cover">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780316015844-L.jpg"
+                             alt="Twilight book cover">
+                    </div>
+
+                    <div class="reading-details">
+                        <span class="status-label">CURRENTLY READING</span>
+                        <h3>Twilight</h3>
+                        <p class="book-author">Stephenie Meyer</p>
+                        <p class="book-description">
+                            A mysterious new student, an unexpected connection,
+                            and a world that is not quite what it seems.
+                        </p>
+
+                        <div class="progress-heading">
+                            <span>Reading progress</span>
+                            <strong>45%</strong>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+
+                        <p class="page-count">245 of 544 pages</p>
+                    </div>
+
+                    <div class="reading-decoration">✦</div>
+
+                </div>
+            </section>
+
+            <!-- My Library -->
+            <section class="content-section" id="my-library">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">A COLLECTION OF STORIES</p>
+                        <h2>My Library</h2>
+                    </div>
+                    <a href="#my-library" class="text-link">Explore library →</a>
+                </div>
+
+                <div class="library-toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="bookSearch" placeholder="Search books or authors...">
+                    </div>
+
+                    <select id="genreFilter" aria-label="Filter by genre">
+                        <option value="all">All Genres</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Fiction">Fiction</option>
+                    </select>
+
+                    <select id="statusFilter" aria-label="Filter by reading status">
+                        <option value="all">All Statuses</option>
+                        <option value="Currently Reading">Currently Reading</option>
+                        <option value="Want to Read">Want to Read</option>
+                        <option value="Finished">Finished</option>
+                    </select>
+                </div>
+
+                <div class="book-grid">
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780316015844-L.jpg"
+                                 alt="Twilight cover">
+                            <span class="book-status reading">Reading</span>
+                        </div>
+                        <div class="book-info">
+                            <h3>Twilight</h3>
+                            <p>Stephenie Meyer</p>
+                            <span class="genre-tag">Fantasy / Romance</span>
+                        </div>
+                    </article>
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg"
+                                 alt="The Hobbit cover">
+                            <span class="book-status finished">Finished</span>
+                        </div>
+                        <div class="book-info">
+                            <h3>The Hobbit</h3>
+                            <p>J.R.R. Tolkien</p>
+                            <span class="genre-tag">Fantasy</span>
+                        </div>
+                    </article>
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+                                 alt="Pride and Prejudice cover">
+                            <span class="book-status want">Want to Read</span>
+                        </div>
+                        <div class="book-info">
+                            <h3>Pride and Prejudice</h3>
+                            <p>Jane Austen</p>
+                            <span class="genre-tag">Romance</span>
+                        </div>
+                    </article>
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg"
+                                 alt="To Kill a Mockingbird cover">
+                            <span class="book-status finished">Finished</span>
+                        </div>
+                        <div class="book-info">
+                            <h3>To Kill a Mockingbird</h3>
+                            <p>Harper Lee</p>
+                            <span class="genre-tag">Fiction</span>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Reading Goal -->
+            <section class="content-section goal-section" id="reading-goal">
+                <div class="goal-card">
+                    <div>
+                        <p class="eyebrow">YOUR YEAR IN BOOKS</p>
+                        <h2>Keep turning those pages.</h2>
+                        <p>You're making wonderful progress toward your reading goal.</p>
+                    </div>
+
+                    <div class="goal-progress">
+                        <div class="goal-number">60%</div>
+                        <span>12 of 20 books</span>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <p>✦ The Reading Nook · A little space for big adventures.</p>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html></body>
