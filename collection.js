@@ -59,7 +59,7 @@ function renderCollection() {
   });
 
   document.getElementById("collectionCount").textContent = `${masterCollection.length.toLocaleString()} books`;
-  const counts = ["Have Read", "To Be Read", "Owned", "Need to Purchase", "Preordered"];
+  const counts = ["Have Read", "To Be Read", "Need to Purchase", "Preordered"];
   document.getElementById("collectionSummary").innerHTML = counts.map(status => {
     const count = masterCollection.filter(book => book.status === status).length;
     return `<div class="collection-count ${statusClass(status)}"><strong>${count}</strong><span>${status}</span></div>`;
