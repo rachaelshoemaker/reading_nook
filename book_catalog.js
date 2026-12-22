@@ -13,7 +13,7 @@ window.readingNookCatalog = [
     "series": "A Court of Thorns and Roses",
     "status": "Have Read",
     "releaseDate": "",
-    "source": "OWN"
+    "source": "OWN" 
   },
   {
     "title": "A Court of Wing and Ruin",
