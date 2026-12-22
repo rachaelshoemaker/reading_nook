@@ -757,6 +757,123 @@ footer span {
         height: 200px;
     }
 }
-       gap: 5px;
-    }
+
+
+/* Complete book collection */
+.collection-section {
+    margin-top: 64px;
+    padding-top: 38px;
+    border-top: 1px solid var(--line);
+}
+.collection-intro { 
+    color: var(--muted); 
+    margin: -12px 0 22px; 
+    line-height: 1.6; 
+}
+.collection-summary { 
+    display: grid; 
+    grid-template-columns: repeat(5, minmax(0, 1fr)); 
+    gap: 12px; margin-bottom: 20px; 
+}
+.collection-count { 
+    background: var(--paper); 
+    border: 1px solid var(--line); 
+    border-radius: 12px; 
+    padding: 14px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 5px; 
+}
+.collection-count strong { 
+    font: 600 24px "Playfair Display", serif; 
+    color: var(--ink);
+}
+.collection-count span { 
+    color: var(--muted); 
+    font-size: 11px;
+}
+.collection-count.to-be-read strong, .collection-status.to-be-read { 
+    color: #d97706;
+}
+.collection-count.owned strong, .collection-status.owned { 
+    color: #39834c; 
+}
+.collection-count.preordered strong, .collection-status.preordered { 
+    color: #c0392b; 
+}
+.collection-grid { 
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+    gap: 14px; 
+}
+.collection-card { 
+    background: var(--paper); 
+    border: 1px solid var(--line); 
+    border-radius: 12px; 
+    padding: 16px; 
+    min-width: 0; 
+}
+.collection-card-top { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    margin-bottom: 12px; 
+}
+.collection-status { 
+    font-size: 10px; 
+    font-weight: 700; 
+    letter-spacing: .4px;
+    text-transform: uppercase; 
+}
+.collection-card h3 { 
+    margin: 0 0 5px; 
+    font: 600 17px "Playfair Display", serif; 
+    line-height: 1.35; 
+}
+.collection-author, .collection-series { 
+    color: var(--muted); 
+    font-size: 12px; 
+    margin: 0 0 5px; 
+}
+.collection-series { 
+    font-style: italic;
+}
+.release-date { 
+    color: var(--muted); 
+    font-size: 10px; 
+}
+.collection-status-edit {
+    display: flex;
+    flex-direction: column; 
+    gap: 6px;
+    margin-top: 14px; 
+    color: var(--muted); 
+    font-size: 11px; 
+}
+.collection-status-edit select { 
+    width: 100%; 
+    border: 1px solid var(--line); 
+    border-radius: 7px; 
+    background: #fff; 
+    color: var(--ink); 
+    padding: 8px; 
+    font: inherit; 
+}
+@media (max-width: 800px) {
+  .collection-grid { 
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .collection-summary {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .collection-grid { 
+      grid-template-columns: 1fr;
+  }
+  .collection-summary { 
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
