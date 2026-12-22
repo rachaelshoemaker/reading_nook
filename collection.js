@@ -4,16 +4,36 @@ const collectionSearch = document.getElementById("collectionSearch");
 const collectionStatus = document.getElementById("collectionStatus");
 
 function loadMasterCollection() {
+  const catalog = Array.isArray(window.readingNookCatalog)
+    ? window.readingNookCatalog
+    : [];
+
   try {
     const saved = localStorage.getItem(COLLECTION_KEY);
-    if (saved) return JSON.parse(saved);
+
+    if (saved) {
+      const parsed = JSON.parse(saved);
+
+      // Use saved books only if the collection contains books.
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
   } catch (error) {
     console.warn("Could not load saved master collection:", error);
   }
-  const initial = (window.readingNookCatalog || []).map((book, index) => ({
+
+  // Import the catalog when no saved collection exists.
+  const initial = catalog.map((book, index) => ({
     ...book,
     id: `catalog-${index + 1}`
   }));
+
+  if (initial.length === 0) {
+    console.error("Book catalog is empty or did not load.");
+    return [];
+  }
+
   localStorage.setItem(COLLECTION_KEY, JSON.stringify(initial));
   return initial;
 }
