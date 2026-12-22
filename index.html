@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="book-catalog.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="collection.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -51,6 +53,25 @@
       <div id="bookGrid" class="book-grid"></div>
       <p id="noBooksMessage" class="empty-message" hidden>No books found. Try changing your search or filters.</p>
     </section>
+
+    <section class="collection-section" id="masterCollection">
+      <div class="section-heading library-heading">
+        <div><p class="eyebrow">YOUR COMPLETE BOOK LIST</p><h2>My Book Collection</h2></div>
+        <span id="collectionCount" class="subtle-label">Loading books...</span>
+      </div>
+      <p class="collection-intro">Your OWN and WANT LIST spreadsheets, combined into one searchable collection.</p>
+      <div class="collection-summary" id="collectionSummary"></div>
+      <div class="toolbar collection-toolbar">
+        <label class="search-box"><span>⌕</span><input id="collectionSearch" type="search" placeholder="Search title, author, or series..." aria-label="Search complete book list"></label>
+        <select id="collectionStatus" aria-label="Filter collection by status">
+          <option value="All">All Book Statuses</option>
+          <option>Have Read</option><option>To Be Read</option><option>Owned</option><option>Need to Purchase</option><option>Preordered</option>
+        </select>
+      </div>
+      <div id="collectionGrid" class="collection-grid"></div>
+      <p id="collectionEmpty" class="empty-message" hidden>No books match your search or filter.</p>
+    </section>
+
     <footer>Made for quiet moments, well-loved pages, and one-more-chapter nights. <span>✦</span></footer>
   </main>
 
