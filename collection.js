@@ -76,7 +76,7 @@ function renderCollection() {
       ${book.series ? `<p class="collection-series">${escapeCollectionText(book.series)}</p>` : ""}
       <label class="collection-status-edit">Book status
         <select data-book-id="${book.id}" aria-label="Update status for ${escapeCollectionText(book.title)}">
-          ${["Have Read", "To Be Read", "Owned", "Need to Purchase", "Preordered"].map(status =>
+          ${["Have Read", "To Be Read", "Need to Purchase", "Preordered"].map(status =>
             `<option ${book.status === status ? "selected" : ""}>${status}</option>`).join("")}
         </select>
       </label>
