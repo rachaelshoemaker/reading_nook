@@ -1,220 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Reading Nook - Your personal book library and reading tracker.">
-    <title>The Reading Nook | My Library</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal library and reading tracker.">
+  <title>The Reading Nook | Your Personal Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<div class="app-container">
-    <aside class="sidebar">
-        <div class="brand">
-            <span class="brand-icon">✦</span>
-            <div>
-                <h1>The Reading Nook</h1>
-                <p>Your little literary escape</p>
-            </div>
-        </div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Reading Nook home"><span class="brand-mark">✦</span><span>The Reading Nook<small>A little place for your stories</small></span></a>
+    <span class="topbar-note">YOUR PERSONAL LIBRARY</span>
+  </header>
 
-        <nav class="navigation" aria-label="Main navigation">
-            <p class="nav-heading">LIBRARY</p>
-            <a href="#dashboard" class="nav-link active">⌂ <span>Dashboard</span></a>
-            <a href="#my-library" class="nav-link">▤ <span>My Books</span></a>
-            <a href="#currently-reading" class="nav-link">◷ <span>Currently Reading</span></a>
-            <a href="#want-to-read" class="nav-link">♡ <span>Want to Read</span></a>
-            <a href="#finished" class="nav-link">✓ <span>Finished Books</span></a>
+  <main class="page-wrap">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">WELCOME TO YOUR READING NOOK</p>
+        <h1>Every book has a <em>story.</em></h1>
+        <p class="welcome-copy">Keep track of the worlds you've wandered into, the pages you're turning, and the stories still waiting on your shelf.</p>
+      </div>
+      <button class="primary-button" id="addBookBtn" type="button"><span>＋</span> Add a Book</button>
+    </section>
 
-            <p class="nav-heading second-heading">YOUR READING</p>
-            <a href="#reading-goal" class="nav-link">☆ <span>Reading Goals</span></a>
-            <a href="#statistics" class="nav-link">▥ <span>Statistics</span></a>
-        </nav>
+    <section class="stats-grid" aria-label="Reading statistics">
+      <article class="stat-card"><span class="stat-icon">▤</span><div><p>Total Books</p><strong id="totalBooks">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">◷</span><div><p>Currently Reading</p><strong id="currentlyReading">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">✧</span><div><p>Books Finished</p><strong id="booksFinished">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">▥</span><div><p>Pages Read</p><strong id="pagesRead">0</strong></div></article>
+    </section>
 
-        <div class="sidebar-quote">
-            <span>❝</span>
-            <p>A room without books is like a body without a soul.</p>
-            <small>— Marcus Tullius Cicero</small>
-        </div>
-        <div class="sidebar-footer"><span>✦</span> Made for the love of reading</div>
-    </aside>
+    <section class="currently-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR OPEN BOOK</p><h2>Currently Reading</h2></div><span class="subtle-label">A page at a time</span></div>
+      <div id="featuredBook" class="featured-book empty-feature">
+        <div class="empty-icon">✧</div><div><h3>Your next adventure awaits.</h3><p>Add a book and set its status to “Currently Reading” to see it here.</p></div>
+      </div>
+    </section>
 
-    <main class="main-content" id="dashboard">
-        <header class="topbar">
-            <div>
-                <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
-                <h2>Welcome back, Reader.</h2>
-                <p class="welcome-text">Every book is another adventure waiting to unfold.</p>
-            </div>
-            <button class="primary-button" id="addBookButton" type="button">+ Add a Book</button>
-        </header>
+    <section class="library-section">
+      <div class="section-heading library-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>My Bookshelf</h2></div><span id="bookCountLabel" class="subtle-label">0 books</span></div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by title or author..." aria-label="Search books"></label>
+        <select id="statusFilter" aria-label="Filter by reading status"><option value="All">All Statuses</option><option value="Want to Read">Want to Read</option><option value="Currently Reading">Currently Reading</option><option value="Finished">Finished</option></select>
+        <select id="genreFilter" aria-label="Filter by genre"><option value="All">All Genres</option></select>
+      </div>
+      <div id="bookGrid" class="book-grid"></div>
+      <p id="noBooksMessage" class="empty-message" hidden>No books found. Try changing your search or filters.</p>
+    </section>
+    <footer>Made for quiet moments, well-loved pages, and one-more-chapter nights. <span>✦</span></footer>
+  </main>
 
-        <section class="stats-grid" id="statistics" aria-label="Library statistics">
-            <article class="stat-card">
-                <div class="stat-icon">▤</div>
-                <p>Total Books</p>
-                <h3 id="totalBooks">0</h3>
-                <span>Books in your collection</span>
-            </article>
-            <article class="stat-card">
-                <div class="stat-icon">◷</div>
-                <p>Currently Reading</p>
-                <h3 id="currentlyReadingCount">0</h3>
-                <span>Stories in progress</span>
-            </article>
-            <article class="stat-card">
-                <div class="stat-icon">✓</div>
-                <p>Books Finished</p>
-                <h3 id="finishedBooks">0</h3>
-                <span>Adventures completed</span>
-            </article>
-            <article class="stat-card">
-                <div class="stat-icon">☆</div>
-                <p>Reading Goal</p>
-                <h3 id="goalCount">0 / 20</h3>
-                <span>Books completed this year</span>
-            </article>
-        </section>
-
-        <section class="content-section" id="currently-reading">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
-                    <h2>Currently Reading</h2>
-                </div>
-                <a href="#my-library" class="text-link">View all books →</a>
-            </div>
-            <div id="featuredReading">
-                <div class="empty-featured">Your currently reading books will appear here.</div>
-            </div>
-        </section>
-
-        <section class="content-section" id="my-library">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">A COLLECTION OF STORIES</p>
-                    <h2>My Library</h2>
-                </div>
-                <span class="text-link" id="libraryBookCount">0 books</span>
-            </div>
-
-            <div class="library-toolbar">
-                <label class="search-box">
-                    <span aria-hidden="true">⌕</span>
-                    <input type="search" id="bookSearch" placeholder="Search books or authors..." aria-label="Search books or authors">
-                </label>
-                <select id="genreFilter" aria-label="Filter by genre">
-                    <option value="all">All Genres</option>
-                    <option value="Fantasy">Fantasy</option>
-                    <option value="Romance">Romance</option>
-                    <option value="Mystery">Mystery</option>
-                    <option value="Fiction">Fiction</option>
-                    <option value="Science Fiction">Science Fiction</option>
-                    <option value="Nonfiction">Nonfiction</option>
-                    <option value="Other">Other</option>
-                </select>
-                <select id="statusFilter" aria-label="Filter by reading status">
-                    <option value="all">All Statuses</option>
-                    <option value="Currently Reading">Currently Reading</option>
-                    <option value="Want to Read">Want to Read</option>
-                    <option value="Finished">Finished</option>
-                </select>
-            </div>
-
-            <div class="book-grid" id="bookGrid"></div>
-            <p class="empty-library hidden" id="emptyLibrary">No books match your search. Try another search or add a book.</p>
-        </section>
-
-        <section class="content-section goal-section" id="reading-goal">
-            <div class="goal-card">
-                <div>
-                    <p class="eyebrow">YOUR YEAR IN BOOKS</p>
-                    <h2>Keep turning those pages.</h2>
-                    <p>Every chapter brings you closer to your reading goal.</p>
-                </div>
-                <div class="goal-progress">
-                    <div class="goal-number" id="goalPercent">0%</div>
-                    <span id="goalDescription">0 of 20 books</span>
-                </div>
-            </div>
-        </section>
-
-        <footer class="main-footer">
-            <p>✦ The Reading Nook · A little space for big adventures.</p>
-        </footer>
-    </main>
-</div>
-
-<!-- Add/Edit Book Modal -->
-<div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-        <div class="modal-header">
-            <div>
-                <p class="eyebrow">GROW YOUR COLLECTION</p>
-                <h2 id="modalTitle">Add a Book</h2>
-            </div>
-            <button class="close-button" id="closeModalButton" type="button" aria-label="Close form">×</button>
-        </div>
-
-        <form id="bookForm">
-            <input type="hidden" id="bookId">
-
-            <label for="bookTitle">Book Title <span>*</span></label>
-            <input id="bookTitle" name="title" type="text" maxlength="100" required placeholder="Enter the book title">
-
-            <label for="bookAuthor">Author <span>*</span></label>
-            <input id="bookAuthor" name="author" type="text" maxlength="100" required placeholder="Enter the author's name">
-
-            <div class="form-row">
-                <div>
-                    <label for="bookGenre">Genre</label>
-                    <select id="bookGenre" name="genre">
-                        <option>Fantasy</option>
-                        <option>Romance</option>
-                        <option>Mystery</option>
-                        <option>Fiction</option>
-                        <option>Science Fiction</option>
-                        <option>Nonfiction</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="bookStatus">Reading Status</label>
-                    <select id="bookStatus" name="status">
-                        <option>Want to Read</option>
-                        <option>Currently Reading</option>
-                        <option>Finished</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div>
-                    <label for="totalPages">Total Pages</label>
-                    <input id="totalPages" name="totalPages" type="number" min="1" max="100000" placeholder="e.g. 350">
-                </div>
-                <div>
-                    <label for="currentPage">Current Page</label>
-                    <input id="currentPage" name="currentPage" type="number" min="0" max="100000" value="0">
-                </div>
-            </div>
-
-            <label for="bookCover">Book Cover Image URL <small>(optional)</small></label>
-            <input id="bookCover" name="cover" type="url" placeholder="https://example.com/book-cover.jpg">
-
-            <p class="form-note">You can add a cover image URL now or leave it blank and use the book's title initials as a placeholder.</p>
-
-            <div class="form-actions">
-                <button class="secondary-button" id="cancelButton" type="button">Cancel</button>
-                <button class="primary-button" type="submit" id="saveBookButton">Add to Library</button>
-            </div>
-            <p class="form-error" id="formError" role="alert"></p>
-        </form>
-    </div>
-</div>
+  <dialog id="bookDialog" class="book-dialog">
+    <form id="bookForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">ADD TO YOUR SHELF</p><h2 id="dialogTitle">Add a Book</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="bookId">
+      <div class="form-grid">
+        <label class="full">Book Title <input id="titleInput" required maxlength="120" placeholder="Enter the book title"></label>
+        <label class="full">Author <input id="authorInput" required maxlength="100" placeholder="Enter the author's name"></label>
+        <label>Genre <input id="genreInput" list="genreSuggestions" maxlength="50" placeholder="Fantasy, Romance..."><datalist id="genreSuggestions"><option>Fantasy</option><option>Romantasy</option><option>Romance</option><option>Thriller</option><option>Mystery</option><option>Historical Fiction</option><option>Science Fiction</option><option>Nonfiction</option></datalist></label>
+        <label>Reading Status <select id="statusInput"><option>Want to Read</option><option>Currently Reading</option><option>Finished</option></select></label>
+        <label>Total Pages <input id="totalPagesInput" type="number" min="1" step="1" placeholder="Optional"></label>
+        <label>Current Page <input id="currentPageInput" type="number" min="0" step="1" value="0"></label>
+        <label>Star Rating <select id="ratingInput"><option value="0">Not rated yet</option><option value="1">★☆☆☆☆ — 1 star</option><option value="2">★★☆☆☆ — 2 stars</option><option value="3">★★★☆☆ — 3 stars</option><option value="4">★★★★☆ — 4 stars</option><option value="5">★★★★★ — 5 stars</option></select></label>
+        <label>Cover Image URL <input id="coverInput" type="url" placeholder="https://..."></label>
+        <label class="full">My Notes / Review <textarea id="notesInput" rows="4" maxlength="1200" placeholder="Thoughts, favorite moments, or what you want to remember..."></textarea></label>
+      </div>
+      <p class="form-hint">Your books and notes are saved in this browser on this device.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Cancel</button><button type="submit" class="primary-button">Save Book</button></div>
+    </form>
+  </dialog>
 </body>
 </html>
