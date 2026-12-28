@@ -47,13 +47,18 @@ function exportBackup() {
       .toISOString()
       .slice(0, 10)}.json`;
 
+    link.style.display = "none";
     document.body.appendChild(link);
     link.click();
-    link.remove();
 
-    URL.revokeObjectURL(url);
+    // Give the browser time to start the download.
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      link.remove();
+    }, 1000);
 
-    showBackupMessage("Your backup was downloaded successfully!");
+    showBackupMessage("Your backup download should start shortly!");
+
   } catch (error) {
     console.error("Backup export failed:", error);
     showBackupMessage(
