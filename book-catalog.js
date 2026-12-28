@@ -5267,7 +5267,7 @@ window.readingNookCatalog = [
     "title": "A Forbidden Alchemist",
     "author": "Stacey McEwan",
     "series": "The Artisan Trilogy",
-    "status": "Owned",
+    "status": "To Be Read",
     "releaseDate": "",
     "source": "WANT LIST"
   },
@@ -5275,7 +5275,7 @@ window.readingNookCatalog = [
     "title": "A Forsaken Prophecy",
     "author": "Stacey McEwan",
     "series": "The Artisan Trilogy",
-    "status": "Owned",
+    "status": "To Be Read",
     "releaseDate": "",
     "source": "WANT LIST"
   },
@@ -5291,7 +5291,7 @@ window.readingNookCatalog = [
     "title": "Dire Bound",
     "author": "Sable Sorensen",
     "series": "The Wolves in Ruin",
-    "status": "Owned",
+    "status": "Have Read",
     "releaseDate": "",
     "source": "WANT LIST"
   },
@@ -5456,7 +5456,7 @@ window.readingNookCatalog = [
     "source": "WANT LIST"
   },
   {
-    "title": "Stormside 4/20/27",
+    "title": "Stormside",
     "author": "Alex Aster",
     "series": "Starside",
     "status": "Need to Purchase",
