@@ -925,21 +925,31 @@ footer span {
         font-size: 18px;
     }
 }
-/* Larger book collection cards on desktop */
+/* Wider series sections and book cards on desktop */
 
 @media (min-width: 801px) {
-    .collection-grid,
+    .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
     .collection-series-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
     }
 
     .collection-card {
         padding: 22px;
+        min-height: 190px;
     }
 
     .collection-card h3 {
         font-size: 19px;
         line-height: 1.45;
+    }
+
+    .collection-author,
+    .collection-series {
+        font-size: 13px;
     }
 }
