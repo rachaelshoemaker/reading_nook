@@ -76,6 +76,26 @@
       <p id="collectionEmpty" class="empty-message" hidden>No books match your search or filter.</p>
     </section>
 
+    <section class="backup-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KEEP YOUR STORIES SAFE</p>
+          <h2>Library Backup</h2>
+        </div>
+      </div>
+      <p>Save a copy of your reading tracker and complete book collection.</p>
+      <div class="backup-actions">
+        <button type="button" class="primary-button" id="exportBackupBtn">
+          Export Backup
+        </button>
+        <label class="secondary-button" for="importBackupInput">
+          Import Backup
+        </label>
+        <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
+      </div>
+      <p id="backupMessage" role="status" aria-live="polite"></p>
+    </section>
+
     <footer>Made for quiet moments, well-loved pages, and one-more-chapter nights. <span>✦</span></footer>
   </main>
 
