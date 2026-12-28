@@ -1,6 +1,6 @@
 
-const TRACKER_KEY = "readingNookBooks";
-const COLLECTION_KEY = "readingNookMasterCollection";
+const BACKUP_TRACKER_KEY = "readingNookBooks";
+const BACKUP_COLLECTION_KEY = "readingNookMasterCollection";
 
 const exportButton = document.getElementById("exportBackupBtn");
 const importInput = document.getElementById("importBackupInput");
