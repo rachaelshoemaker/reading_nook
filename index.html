@@ -62,7 +62,11 @@
       <p class="collection-intro">Book List</p>
       <div class="collection-summary" id="collectionSummary"></div>
       <div class="toolbar collection-toolbar">
-        <label class="search-box"><span>⌕</span><input id="collectionSearch" type="search" placeholder="Search title, author, or series..." aria-label="Search complete book list"></label>
+        <label class="search-box"><span>⌕</span>
+          <input id="collectionSearch" type="search" placeholder="Search title, author, or series..." aria-label="Search complete book list">
+          <select id="collectionSeries" aria-label="Filter by series">
+  <option value="All">All Series</option>
+</select></label>
         <select id="collectionStatus" aria-label="Filter collection by status">
           <option value="All">All Book Statuses</option>
           <option>Have Read</option><option>To Be Read</option><option>Owned</option><option>Need to Purchase</option><option>Preordered</option>
