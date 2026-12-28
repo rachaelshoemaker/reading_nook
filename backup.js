@@ -15,11 +15,11 @@ function showBackupMessage(message, isError = false) {
 function exportBackup() {
   try {
     const tracker = JSON.parse(
-      localStorage.getItem(TRACKER_KEY) || "[]"
+      localStorage.getItem(BACKUP_TRACKER_KEY) || "[]"
     );
 
     const collection = JSON.parse(
-      localStorage.getItem(COLLECTION_KEY) || "[]"
+      localStorage.getItem(BACKUP_COLLECTION_KEY) || "[]"
     );
 
     if (!Array.isArray(tracker) || !Array.isArray(collection)) {
@@ -120,31 +120,31 @@ async function importBackup(event) {
     }
 
     // Keep the current data in case saving the backup fails.
-    const previousTracker = localStorage.getItem(TRACKER_KEY);
-    const previousCollection = localStorage.getItem(COLLECTION_KEY);
+    const previousTracker = localStorage.getItem(BACKUP_TRACKER_KEY);
+    const previousCollection = localStorage.getItem(BACKUP_COLLECTION_KEY);
 
     try {
       localStorage.setItem(
-        TRACKER_KEY,
+        BACKUP_TRACKER_KEY,
         JSON.stringify(backup.readingTracker)
       );
 
       localStorage.setItem(
-        COLLECTION_KEY,
+        BACKUP_COLLECTION_KEY,
         JSON.stringify(backup.masterCollection)
       );
     } catch (error) {
       // Restore the original data if either save fails.
       if (previousTracker === null) {
-        localStorage.removeItem(TRACKER_KEY);
+        localStorage.removeItem(BACKUP_TRACKER_KEY);
       } else {
-        localStorage.setItem(TRACKER_KEY, previousTracker);
+        localStorage.setItem(BACKUP_TRACKER_KEY, previousTracker);
       }
 
       if (previousCollection === null) {
-        localStorage.removeItem(COLLECTION_KEY);
+        localStorage.removeItem(BACKUP_COLLECTION_KEY);
       } else {
-        localStorage.setItem(COLLECTION_KEY, previousCollection);
+        localStorage.setItem(BACKUP_COLLECTION_KEY, previousCollection);
       }
 
       throw error;
