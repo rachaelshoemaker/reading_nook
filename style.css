@@ -877,3 +877,51 @@ footer span {
       grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Series browsing and grouped collection */
+
+.series-group {
+    margin-bottom: 30px;
+}
+
+.series-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.series-heading h3 {
+    margin: 0;
+    color: var(--forest-deep);
+    font: 600 21px "Playfair Display", serif;
+}
+
+.series-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.collection-series-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 800px) {
+    .collection-series-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .collection-series-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .series-heading h3 {
+        font-size: 18px;
+    }
+}
